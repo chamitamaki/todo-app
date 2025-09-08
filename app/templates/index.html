@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+
+<html>
+
+    <head>
+        <title>タスク管理アプリ</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    </head>
+
+    <body>
+        <h1>タスク一覧</h1>
+
+    <ul>
+    {% for todo in todos %}
+        <li>
+            {% if todo[2] == 1 %}
+                <del>{{ todo[1] }}</del>  <!-- 完了タスクは打ち消し線 -->
+            {% else %}
+                {{ todo[1] }}
+                <form action="{{ url_for('complete', task_id=todo[0]) }}" method="post" style="display:inline;">
+                    <button type="submit">完了</button>
+                </form>
+            {% endif %}
+        </li>
+    {% endfor %}
+</ul>
+
+<h2>新しいタスクを追加</h2>
+    <form action="{{ url_for('add')}}" method ="post">
+        <input type="text" name="content"  required>
+        <button type="submit">追加</button>
+    </form>
+
+    </body>
+    
+</html>  
